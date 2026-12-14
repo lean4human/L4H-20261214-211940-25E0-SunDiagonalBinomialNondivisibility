@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-211940-25E0-SunDiagonalBinomialNondivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "52a0ba51535ce623ce4d7e1b5ad836b95d573901f34b7f99e9edcc2c78e349c3",
+      "source": {
+        "revision": "623bcde8d979029bf6b6c25c851319cc2d081449",
+        "path": "README.md",
+        "sha256": "02d050b41aae920a47425d94d607c66a7d5f4baa18f37997f07e31d477ccac58",
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Printed page 431 (PDF page 3), remark immediately following Theorem 1.9 of Results on some conjectures about binomial coefficients.\n《Results on some conjectures about binomial coefficients》印刷第 431 页（PDF 第 3 页），紧接定理 1.9 的附注。",
+        "prior_credit": "Zhi-Wei Sun proposed the broader binomial divisibility conjecture. He and Yuan proved the unequal-parameter case of its second implication and stated this diagonal question in their remark. Trureturing later gave a Lean proof of the full diagonal assertion in the linked revision.\n孙智伟提出了更一般的二项式系数整除猜想。Yuqing He 与 Pingzhi Yuan 证明了第二条蕴含的异参数情形，并在附注中提出这个对角问题。Trureturing 后来在所引固定版本中给出了完整对角命题的 Lean 证明。"
+      },
+      "reading": {
+        "en": {
+          "statement": "Does every integer $k\\ge 3$ admit a positive integer $n$ such that\n\n$$\n((k-1)n+1)\\nmid\\binom{k^2n}{kn}\\,?\n$$",
+          "title": "He and Yuan’s binomial nondivisibility question in the diagonal case of Sun’s conjecture",
+          "value": "This question addresses the remaining diagonal range of the second implication of Sun’s conjecture by asking for one positive witness for each parameter."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 3$，是否都存在正整数 $n$，使得\n\n$$\n((k-1)n+1)\\nmid\\binom{k^2n}{kn}\\,?\n$$",
+          "title": "孙智伟猜想对角情形中的二项式系数不整除问题（He 与 Yuan 提出）",
+          "value": "这个问题补足孙智伟猜想第二条蕴含所剩的对角范围，要求对每个参数给出至少一个正整数不整除见证。"
+        }
+      }
+    }
+  }
 }
