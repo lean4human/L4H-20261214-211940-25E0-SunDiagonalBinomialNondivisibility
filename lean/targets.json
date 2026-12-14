@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "52a0ba51535ce623ce4d7e1b5ad836b95d573901f34b7f99e9edcc2c78e349c3",
-      "source": {
-        "revision": "623bcde8d979029bf6b6c25c851319cc2d081449",
-        "path": "README.md",
-        "sha256": "02d050b41aae920a47425d94d607c66a7d5f4baa18f37997f07e31d477ccac58",
-        "authors": [
-          "Yuqing He",
-          "Pingzhi Yuan"
-        ],
-        "locator": "Printed page 431 (PDF page 3), remark immediately following Theorem 1.9 of Results on some conjectures about binomial coefficients.\n《Results on some conjectures about binomial coefficients》印刷第 431 页（PDF 第 3 页），紧接定理 1.9 的附注。",
-        "prior_credit": "Zhi-Wei Sun proposed the broader binomial divisibility conjecture. He and Yuan proved the unequal-parameter case of its second implication and stated this diagonal question in their remark. Trureturing later gave a Lean proof of the full diagonal assertion in the linked revision.\n孙智伟提出了更一般的二项式系数整除猜想。Yuqing He 与 Pingzhi Yuan 证明了第二条蕴含的异参数情形，并在附注中提出这个对角问题。Trureturing 后来在所引固定版本中给出了完整对角命题的 Lean 证明。"
-      },
       "reading": {
         "en": {
           "statement": "Does every integer $k\\ge 3$ admit a positive integer $n$ such that\n\n$$\n((k-1)n+1)\\nmid\\binom{k^2n}{kn}\\,?\n$$",
@@ -36,7 +23,44 @@
           "title": "孙智伟猜想对角情形中的二项式系数不整除问题（He 与 Yuan 提出）",
           "value": "这个问题补足孙智伟猜想第二条蕴含所剩的对角范围，要求对每个参数给出至少一个正整数不整除见证。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "k = 3 是最小外层参数，k = 2 不满足前提。n = 1 满足正性，但 C(k²,k) = k C(k²−1,k−1)，此时除数为 k，因此 n = 1 无法充当任何合格 k 的见证。n = 0 被正性条件排除。",
+        "correspondence": {
+          "conclusion": "对每个满足阈值的 k，至少存在一个正整数 n，使 (k−1)n+1 不整除 C(k²n,kn)。",
+          "correspondence": "Target 第 4 行采用带阈值的自然数全称量词，其蕴含的结论是带正性合取项的自然数存在量词。阈值范围内，自然数减法与整数减法一致。Nat.choose 按顺序接受 k²n 和 kn，否定作用于从 (k−1)n+1 到该系数的整除关系。固定上游 claim 使用 Nat.choose 的点号写法，result 的类型为 claim。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456",
+          "definitions": "第 429 页给出通常的二项式系数定义。冻结 README 第 8 行写明除数、整除方向及二项式上标和下标，第 17 行说明 k、n 的整数范围和见证的依赖关系。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1",
+          "hypotheses": "k 取任意满足 k ≥ 3 的整数。对每个给定的 k，见证 n 取正整数。条件 k ≥ 3 放在存在量词之外，n 的正性和不整除条件约束同一见证。",
+          "reviewer": "site-review-bUgZsSz-WgROHv281F9WKN48rFQybLWLHJegRWXBLyw",
+          "scope": "冻结题面对应孙智伟期刊版猜想 1.10 第二条蕴含在 k = l ≥ 3 时所需的反例见证。He 与 Yuan 将母猜想列为猜想 1.7，定理 1.8 处理第一条蕴含，定理 1.9 处理第二条蕴含的异参数情形，随后附注列出本对角问题。登记作者与原始出处归于 He 和 Yuan，固定 Lean 证明归于 Trureturing。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://doi.org/10.1017/S1446788712000171",
+          "source_statement": "Yuqing He 与 Pingzhi Yuan 在 2024 年期刊论文 Results on some conjectures about binomial coefficients 的印刷第 431 页（PDF 第 3 页），紧接定理 1.9 的附注中，要求对每个正整数 k ≥ 3 找一个正整数 n，使 (k−1)n+1 不整除二项式系数 C(k²n,kn)。作者在公式后说明他们当时尚未解决这一问题。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3"
+        },
+        "dependencies": "Target 只导入 Mathlib。固定证明使用自然数素因子分解、阶乘乘积整除、Euler 定理 Nat.ModEq.pow_totient 和 Kummer 进位估值公式 Nat.factorization_choose'。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean",
+        "domains": "题面将 k、n 写成受正下界约束的整数，Target 用自然数表示相同的范围。二项式系数、除数与整除关系都在自然数中解释，对这些正值也与整数整除等价。",
+        "evidence": {
+          "audit_sha256": "46e6008464b7ca8cbac5e58f5b2431c14a47a8d16c0087a942edd8224da91b91",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c7a956ced0734ce6d9fd1cb5a94c187b4f91d4ecd8873b6d3e5ada339ab8edb3"
+        },
+        "nonvacuity": "取 k = 3、n = 2，除数为 5，而 C(18,6) = 18564，除以 5 的余数为 4。",
+        "preparer": "site-publication-623bcde8d979029bf6b6c25c851319cc2d081449",
+        "reviewer": "site-review-bUgZsSz-WgROHv281F9WKN48rFQybLWLHJegRWXBLyw",
+        "source_sha256": "02d050b41aae920a47425d94d607c66a7d5f4baa18f37997f07e31d477ccac58",
+        "target_digest": "52a0ba51535ce623ce4d7e1b5ad836b95d573901f34b7f99e9edcc2c78e349c3"
+      },
+      "source": {
+        "authors": [
+          "Yuqing He",
+          "Pingzhi Yuan"
+        ],
+        "locator": "Printed page 431 (PDF page 3), remark immediately following Theorem 1.9 of Results on some conjectures about binomial coefficients.\n《Results on some conjectures about binomial coefficients》印刷第 431 页（PDF 第 3 页），紧接定理 1.9 的附注。",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed the broader binomial divisibility conjecture. He and Yuan proved the unequal-parameter case of its second implication and stated this diagonal question in their remark. Trureturing later gave a Lean proof of the full diagonal assertion in the linked revision.\n孙智伟提出了更一般的二项式系数整除猜想。Yuqing He 与 Pingzhi Yuan 证明了第二条蕴含的异参数情形，并在附注中提出这个对角问题。Trureturing 后来在所引固定版本中给出了完整对角命题的 Lean 证明。",
+        "revision": "623bcde8d979029bf6b6c25c851319cc2d081449",
+        "sha256": "02d050b41aae920a47425d94d607c66a7d5f4baa18f37997f07e31d477ccac58"
+      },
+      "state": "ready",
+      "target_digest": "52a0ba51535ce623ce4d7e1b5ad836b95d573901f34b7f99e9edcc2c78e349c3"
     }
   }
 }
