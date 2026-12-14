@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "k = 3 进入结论。k = 2 使蕴含前提为假。上游阶乘下界中的 r = ⌈k/2⌉ 在 k = 3 时为 2，已包含产生严格比较的项 t = 2。",
+      "clause": "parameter-range",
+      "conclusion": "冻结命题覆盖附注所问的所有对角参数。固定 result 对任意 k 和其阈值证明引入变量，并调用适用于该整个范围的见证构造。",
+      "definitions": "满足 k ≥ 3 的整数和满足同一下界的自然数通过通常嵌入一一对应。原附注的正整数限定已由 k ≥ 3 保证。",
+      "dependencies": "使用自然数次序及满足下界时自然数和整数的对应。上游大素因子引理从 3 ≤ k 得到阶乘比较所需的 r ≥ 2。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L235-L289",
+      "hypotheses": "唯一外层阈值是 3 ≤ k。阈值内 k−1 ≥ 2，常规整数减法和 Nat.sub 给出相同的值。",
+      "nonvacuity": "k = 3 时可取 n = 2，因为 5 不整除 C(18,6) = 18564。",
+      "quantifiers": "外层对 k 全称量化。对每个自然数 k，满足 3 ≤ k 时进入存在见证的结论。",
+      "scope_and_credit": "逐字证据见冻结 README 第 5 行、Target 第 4 行。范围直接来自 He 与 Yuan 在定理 1.9 后的附注。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n 没有上界。取 e 为任意正的 φ(k−1) 倍数会得到上游证明中的见证族，取 e = φ(k−1) 已足以证明这里的存在量词。",
+      "clause": "dependent-witness",
+      "conclusion": "上游构造使 p 与 k−1 互素，再取 e = φ(k−1) 及 n = (pᵉ−1)/(k−1)。result 在引入 k 后才取这些数据，返回满足目标的存在见证。",
+      "definitions": "该量词要求每个合格的 k 至少有一个 n 同时满足正性与非整除。",
+      "dependencies": "使用上游的 exists_large_prime_divisor、sun_diagonal_prime_power_family 和 Nat.totient_pos。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L435-L456",
+      "hypotheses": "固定任意 k ≥ 3。构造可按 k 选择素数 p 以及使 p 整除 (k−1)t+1 的指标 t。",
+      "nonvacuity": "例如 k = 3 时取 t = 2、p = 5、e = φ(2) = 1，构造给出 n = 2。",
+      "quantifiers": "∃ n 位于 ∀ k 的作用域内，在给定 k 及其阈值证明后引入。因此见证可以随 k 变化。",
+      "scope_and_credit": "逐字证据见冻结 README 第 17 行、Target 第 4 行。He 与 Yuan 的附注先指定任意 k，再断言存在正整数 n。见证构造来自 Trureturing。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 0 在正性处即被排除。n = 1 满足正性，但邻项恒等式给出 C(k²,k) = k C(k²−1,k−1)，所以它无法满足另一合取项。",
+      "clause": "positive-witness",
+      "conclusion": "Euler 定理给出 pᵉ ≡ 1 模 k−1，所以 n = (pᵉ−1)/(k−1) 恰为整数且 (k−1)n+1 = pᵉ > 1。若 n = 0，左边为 1，故该构造保证 0 < n。",
+      "definitions": "对 n ∈ ℕ 条件 0 < n 等价于 1 ≤ n，恰好表示原刊的正整数见证。",
+      "dependencies": "构造使用 Nat.ModEq.pow_totient、自然数整除下的精确除法和 pᵉ > 1。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L398-L433",
+      "hypotheses": "构造中 k−1 ≥ 2，素数 p > k+1，指数 e > 0 且 φ(k−1) 整除 e。",
+      "nonvacuity": "k = 3 的见证 n = 2 同时满足正性和不整除。",
+      "quantifiers": "正性 0 < n 位于存在量词内，与同一个 n 的非整除命题组成合取。",
+      "scope_and_credit": "逐字证据见冻结 README 第 5 行、Target 第 4 行。正性条件在 He 与 Yuan 的原附注中明示。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 时 d = k。k = 3 时 d = 2n+1，首个正整数见证 n = 2 对应 d = 5。",
+      "clause": "divisor",
+      "conclusion": "由 d C(kn,n−1) = n C(kn,n) 约去正二项式，并用 gcd(d,n) = 1，可把原式 C(kn,n) 整除 C(kn,n−1)C(k²n,kn) 化为 d 整除 C(k²n,kn)。同一个 d 出现在附注和 Target 中。",
+      "definitions": "减一先作用于 k，乘以 n 后再加一。k ≥ 3 使自然数减法无截断，n ≥ 1 则给出除数至少为 k。",
+      "dependencies": "题意对应依赖相邻二项式恒等式和互素消去律。证明构造通过 Euler 定理把这个除数写成素数幂。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md",
+      "hypotheses": "在第二条蕴含的对角 k = l 上，C(kn,n) 与 C(kn,n−1) 都是正整数，且 d = (k−1)n+1 与 n 互素。",
+      "nonvacuity": "取 k = 3、n = 2，左侧确为 5。此例对应上游构造的 p = 5、e = 1，故除数等于 5¹。",
+      "quantifiers": "给定 k 和同一存在见证 n 后，左侧除数由 (k−1)n+1 唯一确定。",
+      "scope_and_credit": "逐字证据见冻结 README 第 8 行、Target 第 4 行。此表达式见 He 与 Yuan 的对角附注，可由孙智伟母猜想第二条蕴含化出。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在最小的合格 k、n 即 k = 3、n = 1 处，系数为 C(9,3) = 84。全部允许的参数都给出正系数。",
+      "clause": "binomial-coefficient",
+      "conclusion": "Lean 右侧整数就是原刊的 C(k²n,kn)。Kummer 定理可将其素数估值计算为 kn 与 k(k−1)n 的加法进位数，因为二者之和为 k²n。",
+      "definitions": "Nat.choose 的第一个参数是上标 k²n，第二个参数是下标 kn。上标先平方 k 再乘 n，下标是 k 与 n 的乘积。",
+      "dependencies": "使用原刊二项式定义、Nat.choose、上游 diagonal_split 和 Nat.factorization_choose'。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L322-L337",
+      "hypotheses": "k ≥ 3、n ≥ 1 给出 0 < kn < k²n。差为 k(k−1)n，所以本题落在原刊通常阶乘定义的范围内。",
+      "nonvacuity": "取 k = 3、n = 2 得 C(18,6) = 18564，可用来核对上下标及非整除方向。",
+      "quantifiers": "每对 k、n 决定一个二项式系数，上标 k²n 与下标 kn 使用同一对变量。",
+      "scope_and_credit": "逐字证据见冻结 README 第 8 行、Target 第 4 行。上标与下标都见 He 与 Yuan 的附注公式。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 e = 1 时，第 2 到第 e 位的区间为空，得到零进位和 p 不整除 B。在一般 e 下，结论允许 B 有正的 p 估值，只要求其小于 e。",
+      "clause": "nondivisibility",
+      "conclusion": "取 e = φ(k−1) 和 n = (pᵉ−1)/(k−1)，有 d = pᵉ。由 p 同时整除 d 与 x_t 且 p 与 k−1 互素，得 n ≡ t 模 p。于是 kn 的最低位是 t−1，k(k−1)n 的最低位是 p−k，两者之和小于 p，最低位无进位。又因 p ≥ k+2，k² ≤ (k−1)p，故 k²n ≤ p(k−1)n = p(pᵉ−1) < pᵉ⁺¹。这样按 p 的幂次编号，可能进位只有第 2 到第 e 位。由 Kummer 定理，ν_p(B) ≤ e−1 < e。因此 d = pᵉ 不整除 B。result 返回此 n 及其正性和不整除证明，与冻结存在命题一致。",
+      "definitions": "记 d = (k−1)n+1、B = C(k²n,kn)。d ∣ B 表示存在自然数 q 使 B = dq。由于 d > 0、B > 0，若有整数商它也为正，故自然数整除与整数整除在这里等价。",
+      "dependencies": "大素因子步骤使用有限乘积的素因子分解与阶乘整除。估值步骤使用 Euler 定理、Nat.factorization_choose' 和素数幂整除的估值判据。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L36-L199 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L235-L320 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L331-L456",
+      "hypotheses": "固定 k ≥ 3。设 x_t = (k−1)t+1，1 ≤ t ≤ k+1。若所有素因子都至多 k+1，按素数 2 与不超过 k+1 的奇数计数，素因子种数至多 1+⌊k/2⌋。为每个素数 p 删除一个具有最大 p 估值的指标 i。对留下的 t，x_t 的 p 部分整除 |t−i|，因为它也整除 x_i，且 p 与 k−1 互素。每个 p 的剩余估值受 (i−1)!(k+1−i)! 的估值控制，此阶乘积整除 k!。于是剩余项乘积整除 k!。但至少有 r = ⌈k/2⌉ 项留下，其乘积至少是前 r 项之积。由 x_t = t(k+1−t)+(t−1)²，配对乘积覆盖 k! 的所有因子，且 t = 2 处严格增大，故前 r 项之积大于 k!。这就得到某个 p > k+1 整除一项 x_t。末项 x_{k+1} = k² 的素因子至多 k，因此可取 1 ≤ t ≤ k。",
+      "nonvacuity": "当 k = 3、n = 2 时，二项式系数除以 5 的余数是 4，所以该例满足所审查的否定整除关系。",
+      "quantifiers": "对任意合格 k，所选的正整数 n 须使完整的整除句为假。否定没有改变 k 的全称量词或 n 的存在量词。",
+      "scope_and_credit": "逐字证据见冻结 README 第 8 行、Target 第 4 行。He 与 Yuan 的附注提出对角非整除问题，孙智伟提出母猜想，Trureturing 在固定提交给出 result。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://doi.org/10.1017/S1446788712000171 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L450-L456",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c7a956ced0734ce6d9fd1cb5a94c187b4f91d4ecd8873b6d3e5ada339ab8edb3",
+  "repository": "lean4human/L4H-20261214-211940-25E0-SunDiagonalBinomialNondivisibility",
+  "reviewer_operation": "site-review-bUgZsSz-WgROHv281F9WKN48rFQybLWLHJegRWXBLyw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "题号 L4H-20261214-211940-25E0-SunDiagonalBinomialNondivisibility 的冻结修订为 1。review-context.json 等于 HTTP 200 的 review-envelope.json 正文，其仓库、题面提交、Target 摘要与管理登记相符。冻结 README 第 1、5 至 9、13、17 行分别对应登记的英文题名、完整陈述、出处和假设。修订候选的题面字段、中文译文、作者登记及引用与管理详情一致。登记与候选解码后的 leanStatement 都与 Target.lean 逐字节相同，包括末尾换行，重算 Target SHA-256 与冻结摘要一致。重算修订候选及其差异文件的两个 SHA-256 与随附摘要一致。原刊 PDF 以及 dossier、Library、Lean、Blueprint 和 Golden 五项固定上游材料的 SHA-256 与 identity.json 相符，五项上游 Git blob 标识也重算相符。\n\n原刊首页署名 Yuqing He 与 Pingzhi Yuan，并给出通常的二项式系数定义与 Kummer 定理。PDF 第 3 页（印刷第 431 页）紧接定理 1.9 的附注明确使用任何正整数 k ≥ 3、存在一个正整数 n 的次序，写出同一不整除公式，并以 “However, we cannot do this now.” 说明论文发表时的状态。该页把两条蕴含引作孙智伟的猜想 1.10 并编为本刊的猜想 1.7，第 448 页参考文献 [8] 给出 Sun 的期刊原出处。母猜想编号和归功在本席由这些原刊位置与固定 Library 条目交叉核对。题名、登记作者和首条引文的 origin 均将明确提出对角问题的功劳归于 He 与 Yuan，第二条引用将母猜想归于孙智伟，第三条引用以 prior-solution 记录 Trureturing 的后续证明。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=1 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=20 https://doi.org/10.1017/S1446788712000171 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md\n\n令 A = C(kn,n)、E = C(kn,n−1)、B = C(k²n,kn)、d = (k−1)n+1。在该范围内 A > 0，邻项恒等式给出 dE = nA。于是 A 整除 EB 等价于 dA 整除 dEB = nAB，再约去 A 得 d 整除 nB。由于 d ≡ 1 模 n，gcd(d,n) = 1，故这又等价于 d 整除 B。在 k = l ≥ 3 时，母猜想第二条蕴含所要求的 k = 2 不可能成立，故其逆否命题在这个对角范围恰为存在正整数 n 使 d 不整除 B。原附注的 n 无上界，证明选用素数幂除数属于构造步骤。https://bulletin.ssmr.ro/pdf/67-4/articol_4.pdf#page=3 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Library/Digit/heyuan2024binomialconjectures.md\n\n固定上游 claim 与 Target 的量词、自然数类型、正性和非整除命题逐项对应。claim 使用点号调用 choose，Target 用 Nat.choose 并显式括起整除，均表示同一命题。result 对任意 k 引入阈值假设，再从素数幂见证族以 e = φ(k−1) 取出 n、正性及不整除。随附 Solution.lean 直接把该 result 赋给冻结 Target 的证明入口，其字节摘要与修订候选的实施记录相符。Golden 文件记录 claim 与 result，Blueprint 将对应 dossier 标为 proved。本次对证明接口、数学路线及归功作静态核对。https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L32-L34 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.lean#L398-L456 https://github.com/the-omega-institute/trureturing/blob/50f87a5ea580d2bba98f99482c9e322ec52522fe/Blueprint/D5/S3/Combinatorics/BinomialBases/SunDiagonalNondivisibility.md\n\n实际接受格式以指定的 frozen-receipts-0384/remark3Item2/remark3Item2 为准。request.json、HTTP 200 的 response.json、同一冻结坐标下 state = submitted 的 after.json 和 outcome = accepted 的 disclosure.json 互相印证。response.json 的请求 ID 等于 disclosure.json 的正文 ID，且两份回执对应同一登记对象。按 UTF-8 以键排序、紧凑序列化指定请求去掉 agentDisclosure 后的正文，重算得到 requestDigest 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，等于披露回执。本文件沿用该请求的字段和类型，包括 proposal.review_scope、仅含三个文本字段的双语 reading、逐字 clauses、audit 的 supported 处置和逐条 matches，以及实际参与者的披露。每个 excerpt 和 lean_fragment 均以解码后的字面串在冻结 README 和 Target 中直接核对。",
+  "source_digest": "02d050b41aae920a47425d94d607c66a7d5f4baa18f37997f07e31d477ccac58",
+  "target_id": "proposition"
+}
